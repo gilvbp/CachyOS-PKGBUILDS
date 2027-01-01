@@ -43,13 +43,7 @@ jobs:
           cd output
           sha256sum -c SHA256SUMS
           bsdtar -xf *.pkg.tar.zst -C / usr/src/nvidia-621.73.07
-          mapfile -t releases < <(pacman -Qlq linux-headers | grep '/include/config/kernel.release@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: nvidia-vulkan-open-dkms-621.73.07-6
-          path: output/
-          if-no-files-found: error
-          retention-days: 14
-)
+          mapfile -t releases < <(pacman -Qlq linux-headers | grep '/include/config/kernel.release$')
           test "${#releases[@]}" -eq 1
           kver=$(cat "${releases[0]}")
           echo "DKMS target $kver"
