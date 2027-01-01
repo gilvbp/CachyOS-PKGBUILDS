@@ -14,15 +14,15 @@ pkgname=(
     'lib32-opencl-nvidia-vulkan'
 )
 pkgver=621.73.07
-pkgrel=5
+pkgrel=6
 pkgdesc="NVIDIA drivers for linux (vulkan developer branch)"
 arch=('x86_64')
 url="https://developer.nvidia.com/vulkan-driver"
 license=('custom')
 options=('!strip')
 _pkg="NVIDIA-Linux-x86_64-${pkgver}"
-# fxzzi 23152b3 plus NVIDIA PR #1707 and integration fixes. Keep #1714 reverted.
-_open_commit=b7d550d75148d86c6703e3be1679f11b383f5d40
+# fxzzi ea64f73 plus NVIDIA #1707, #1050 and #1633. Keep #1714 reverted.
+_open_commit=347ced1dae24cc2f72b05f8e3e8922f3f771cc0b
 _open_src="open-gpu-kernel-modules-${_open_commit}"
 _pkg_open="${_open_src}/kernel-open"
 source=(
@@ -49,7 +49,7 @@ sha512sums=('de7116c09f282a27920a1382df84aa86f559e537664bb30689605177ce37dc50677
             '9bb16a0d77bc66c6f885e31542d3e616aa3f778a3e693cb93d77ef76d112d05c89c3c3fc39723840f138a15fb33870840f3b61e57f8d0fc5688d41785dcc4cb9'
             'e8bfc46134e9121e0375c841ee02513b9b55c861d8af57090fc4d43791a2481b3c1d282f02bc93b7d25026a2f2bcb6e1730365e64c9ca1e6db69b67b0e54051a'
             'acc724f0cfdef5428ce898bed5e4a43183d394471f1ecbae45546f53e1c4818323a02412d86f298fc283b34c515298c39679f90fb811c07a429c1024452c6f64'
-            '2fec50d17dfa68f71b881377c799f5bd5f8627210cfccfce17642a27d63fa83872bb813aac92ab6a511736b588ad2d15c203b0e416dc467499056c88b6a3aaae')
+            '27683fbe5e3746aeca7be46bd8b214ffad61b6991058c8ec151a50d29c7521192d8350f8aaa3e7d6b25b1c3e9d11725ee095f6092ff24b9a8e0b9085637228de')
 
 create_links() {
     # create soname links

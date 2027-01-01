@@ -1,0 +1,45 @@
+name: Check NVIDIA Vulkan packaging
+on:
+  push:
+    branches: ['nvidia-vulkan-621.73.07-6', 'test-nvidia-vulkan-621.73.07-6*']
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    container: archlinux:base-devel
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Prepare Arch builder
+        run: |
+          set -euo pipefail
+          pacman -Syu --needed --noconfirm git kmod libelf
+          useradd -m builder
+          cp -a nvidia/nvidia-vulkan /home/builder/pkg
+          chown -R builder:builder /home/builder/pkg
+      - name: Check metadata and build all split packages
+        run: |
+          set -euo pipefail
+          cd /home/builder/pkg
+          runuser -u builder -- makepkg --printsrcinfo > /tmp/generated
+          diff -u .SRCINFO /tmp/generated
+          runuser -u builder -- env MAKEFLAGS="-j$(nproc)" makepkg -d --noconfirm > /tmp/build.log || { tail -50 /tmp/build.log; exit 1; }
+          files=(*-621.73.07-6-x86_64.pkg.tar.zst)
+          test "${#files[@]}" -eq 5
+          pacman -Qp "${files[@]}"
+          mkdir -p "$GITHUB_WORKSPACE/output"
+          cp nvidia-vulkan-open-dkms-621.73.07-6-x86_64.pkg.tar.zst "$GITHUB_WORKSPACE/output/"
+          cd "$GITHUB_WORKSPACE/output"
+          sha256sum *.zst | tee SHA256SUMS
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: nvidia-vulkan-open-dkms-621.73.07-6
+          path: output/
+          if-no-files-found: error
+          retention-days: 14
