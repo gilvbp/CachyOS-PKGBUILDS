@@ -1,7 +1,7 @@
 name: Check NVIDIA Vulkan packaging
 on:
   push:
-    branches: ['nvidia-vulkan-621.73.07-6', 'test-nvidia-vulkan-621.73.07-6*']
+    branches: ['nvidia-vulkan-621.73.07-6']
 permissions:
   contents: read
 jobs:
@@ -19,7 +19,7 @@ jobs:
       - name: Prepare Arch builder
         run: |
           set -euo pipefail
-          pacman -Syu --needed --noconfirm git kmod libelf
+          pacman -Syu --needed --noconfirm git kmod libelf dkms linux-headers
           useradd -m builder
           cp -a nvidia/nvidia-vulkan /home/builder/pkg
           chown -R builder:builder /home/builder/pkg
@@ -37,6 +37,30 @@ jobs:
           cp nvidia-vulkan-open-dkms-621.73.07-6-x86_64.pkg.tar.zst "$GITHUB_WORKSPACE/output/"
           cd "$GITHUB_WORKSPACE/output"
           sha256sum *.zst | tee SHA256SUMS
+      - name: Test DKMS build from the packaged sources
+        run: |
+          set -euo pipefail
+          cd output
+          sha256sum -c SHA256SUMS
+          bsdtar -xf *.pkg.tar.zst -C / usr/src/nvidia-621.73.07
+          mapfile -t releases < <(pacman -Qlq linux-headers | grep '/include/config/kernel.release@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: nvidia-vulkan-open-dkms-621.73.07-6
+          path: output/
+          if-no-files-found: error
+          retention-days: 14
+)
+          test "${#releases[@]}" -eq 1
+          kver=$(cat "${releases[0]}")
+          echo "DKMS target $kver"
+          dkms add -m nvidia -v 621.73.07
+          dkms build -m nvidia -v 621.73.07 -k "$kver" || { tail -100 /var/lib/dkms/nvidia/621.73.07/build/make.log; exit 1; }
+          for m in nvidia nvidia-uvm nvidia-modeset nvidia-drm nvidia-peermem; do
+            ko=$(find "/var/lib/dkms/nvidia/621.73.07/$kver" -name "$m.ko*" -print -quit)
+            test -s "$ko"
+            [[ "$(modinfo -F version "$ko")" == 621.73.07 ]]
+            [[ "$(modinfo -F vermagic "$ko")" == "$kver "* ]]
+          done
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: nvidia-vulkan-open-dkms-621.73.07-6
