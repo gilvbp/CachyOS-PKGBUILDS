@@ -1,7 +1,7 @@
 pkgbase = nvidia-vulkan
 	pkgdesc = NVIDIA drivers for linux (vulkan developer branch)
 	pkgver = 621.73.07
-	pkgrel = 6
+	pkgrel = 7
 	url = https://developer.nvidia.com/vulkan-driver
 	arch = x86_64
 	license = custom
@@ -16,7 +16,7 @@ pkgbase = nvidia-vulkan
 	source = limit-vram-usage
 	source = cuda-no-stable-perf-limit
 	source = NVIDIA-Linux-x86_64-621.73.07.run::https://developer.nvidia.com/downloads/assets/gameworks/downloads/secure/Vulkan_Beta_Drivers/NVIDIA-Linux-x86_64-621.73.07.run
-	source = open-gpu-kernel-modules-347ced1dae24cc2f72b05f8e3e8922f3f771cc0b.tar.gz::https://codeload.github.com/gilvbp/open-gpu-kernel-modules/tar.gz/347ced1dae24cc2f72b05f8e3e8922f3f771cc0b
+	source = open-gpu-kernel-modules-452d36bb91f6f3b790cc37adf062190f881632e6.tar.gz::https://codeload.github.com/gilvbp/open-gpu-kernel-modules/tar.gz/452d36bb91f6f3b790cc37adf062190f881632e6
 	sha512sums = de7116c09f282a27920a1382df84aa86f559e537664bb30689605177ce37dc5067748acf9afd66a3269a6e323461356592fdfc624c86523bf105ff8fe47d3770
 	sha512sums = 1bcf2c6ee71686c0d32625e746ec8c0f7cf42fc63c76c3076ff2526b2661e8b9e9f76eaa2c4b213c7cc437a6f06006cc07672c4974d7f4515b2de2fd7c47a891
 	sha512sums = 7f1457dc454144fdece5abf795744c4c948a13feb8d49c20e2a1b8b8973e86f980233b521485d73eb039c396688f287a3a5b3de8cb1fb20ed70cc62e4ba91250
@@ -27,7 +27,7 @@ pkgbase = nvidia-vulkan
 	sha512sums = 9bb16a0d77bc66c6f885e31542d3e616aa3f778a3e693cb93d77ef76d112d05c89c3c3fc39723840f138a15fb33870840f3b61e57f8d0fc5688d41785dcc4cb9
 	sha512sums = e8bfc46134e9121e0375c841ee02513b9b55c861d8af57090fc4d43791a2481b3c1d282f02bc93b7d25026a2f2bcb6e1730365e64c9ca1e6db69b67b0e54051a
 	sha512sums = acc724f0cfdef5428ce898bed5e4a43183d394471f1ecbae45546f53e1c4818323a02412d86f298fc283b34c515298c39679f90fb811c07a429c1024452c6f64
-	sha512sums = 27683fbe5e3746aeca7be46bd8b214ffad61b6991058c8ec151a50d29c7521192d8350f8aaa3e7d6b25b1c3e9d11725ee095f6092ff24b9a8e0b9085637228de
+	sha512sums = d65ecd432ed875856b91a0d244b269ba53e13d7d8cab3cf9b2fa6064f5516db7f0112f65080d193ea9b6f9a75601813de7447f1da283c2c287d8c1f5d515a3ff
 
 pkgname = nvidia-vulkan-open-dkms
 	pkgdesc = NVIDIA open kernel modules - module sources (vulkan developer branch)

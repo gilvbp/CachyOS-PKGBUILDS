@@ -1,7 +1,7 @@
 name: Check NVIDIA Vulkan packaging
 on:
   push:
-    branches: ['nvidia-vulkan-621.73.07-6']
+    branches: ['nvidia-vulkan-621.73.07-7']
 permissions:
   contents: read
 jobs:
@@ -30,11 +30,11 @@ jobs:
           runuser -u builder -- makepkg --printsrcinfo > /tmp/generated
           diff -u .SRCINFO /tmp/generated
           runuser -u builder -- env MAKEFLAGS="-j$(nproc)" makepkg -d --noconfirm > /tmp/build.log || { tail -50 /tmp/build.log; exit 1; }
-          files=(*-621.73.07-6-x86_64.pkg.tar.zst)
+          files=(*-621.73.07-7-x86_64.pkg.tar.zst)
           test "${#files[@]}" -eq 5
           pacman -Qp "${files[@]}"
           mkdir -p "$GITHUB_WORKSPACE/output"
-          cp nvidia-vulkan-open-dkms-621.73.07-6-x86_64.pkg.tar.zst "$GITHUB_WORKSPACE/output/"
+          cp nvidia-vulkan-open-dkms-621.73.07-7-x86_64.pkg.tar.zst "$GITHUB_WORKSPACE/output/"
           cd "$GITHUB_WORKSPACE/output"
           sha256sum *.zst | tee SHA256SUMS
       - name: Test DKMS build from the packaged sources
@@ -57,7 +57,7 @@ jobs:
           done
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: nvidia-vulkan-open-dkms-621.73.07-6
+          name: nvidia-vulkan-open-dkms-621.73.07-7
           path: output/
           if-no-files-found: error
           retention-days: 14
